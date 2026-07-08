@@ -49,7 +49,6 @@ Upload a prescription or medical report and receive:
 - ❤️ Receive AI-powered health benefits, dietary considerations, and personalized nutrition recommendations.
 - 🌍 Supports a wide variety of cuisines and food items with detailed, well-structured reports.
 
-> ⚠️ Nutritional values are AI-generated estimates and may vary depending on ingredients, preparation methods, cooking techniques, and serving sizes. Always consult a qualified nutritionist or healthcare professional for medical or dietary advice.
 ---
 
 ## 🤖 AI Medical Chatbot
