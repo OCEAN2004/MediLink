@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
-
+import { useAuth } from "../contexts/AuthContext";
 const AuthModal = ({
   isOpen,
   onClose,
@@ -15,6 +15,7 @@ const AuthModal = ({
     email: "",
     password: "",
   });
+  const { login } = useAuth();
 
   if (!isOpen) return null;
 
@@ -61,17 +62,18 @@ const AuthModal = ({
 
       console.log(response);
 
-      const responseData = await response.json();
+     const responseData = await response.json();
+     
 
-      localStorage.setItem("token", responseData.token);
+login(responseData.user, responseData.token);
 
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+await new Promise((resolve) => setTimeout(resolve, 1000));
 
-      onLoginSuccess();
-      setIsOpen(false);
-      setIsAuthModalOpen(false);
+onLoginSuccess();
+setIsOpen(false);
+setIsAuthModalOpen(false);
 
-      window.dispatchEvent(new Event("authStateChanged"));
+window.dispatchEvent(new Event("authStateChanged"));
     } catch (err) {
       setError(
         err instanceof Error

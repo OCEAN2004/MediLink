@@ -134,9 +134,21 @@ export const login = async (req, res) => {
         if (!isPasswordCorrect) {
             return res.status(401).json({ message: "Invalid email or password." });
         }
+const token = jwt.sign(
+    { _id: checkUser._id },
+    process.env.MY_SECRET,
+    { expiresIn: "1h" }
+);
 
-        const token = jwt.sign({ _id: checkUser._id }, process.env.MY_SECRET, { expiresIn: "1h" });
-        return res.status(200).json({ message: "Login successful!", token });
+return res.status(200).json({
+    message: "Login successful!",
+    token,
+    user: {
+        id: checkUser._id,
+        userName: checkUser.userName,
+        email: checkUser.email,
+    },
+});
     } catch (error) {
         console.error("Error in login:", error);
         return res.status(500).json({ message: "Internal Server Error" });

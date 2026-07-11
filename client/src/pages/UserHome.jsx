@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
 import {
   Menu,
   X,
@@ -29,7 +30,7 @@ function UserHome() {
   const [isMobile, setIsMobile] = useState(false);
 
   const navigate = useNavigate();
-
+const { user } = useAuth();
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768);
@@ -288,7 +289,7 @@ function UserHome() {
 
                 <div className="hidden md:block">
                   <p className="text-sm font-medium text-gray-100">
-                    John Doe
+                    {user?.userName || "User"}
                   </p>
                 </div>
               </button>
@@ -316,7 +317,7 @@ function UserHome() {
         <main className="p-4 md:p-8">
           <div className="bg-gray-800/50 backdrop-blur-lg rounded-xl md:rounded-2xl p-4 md:p-8 mb-6 md:mb-8 border border-gray-700/50 transform hover:scale-[1.01] transition-all">
             <h1 className="text-2xl md:text-4xl font-bold text-blue-400 neon-glow mb-2 md:mb-4">
-              Welcome Back, John!
+              Welcome Back, {user?.userName || "User"}!
             </h1>
 
             <p className="text-sm md:text-base text-gray-300">
